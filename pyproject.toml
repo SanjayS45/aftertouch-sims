@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aftertouch-sims"
+version = "0.1.0"
+description = "MuJoCo simulations of what passes and what fails the AfterTouch benchmark"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+  "aftertouch-bench @ git+https://github.com/SanjayS45/aftertouch-bench@v0.1.0",
+  "pillow>=10.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["aftertouch_sims*"]
