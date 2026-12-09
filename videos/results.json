@@ -1,0 +1,362 @@
+[
+  {
+    "case": "pass-oracle-chain",
+    "policy": "oracle",
+    "suite": "chain",
+    "reads_simulator_state": true,
+    "expected_pass": true,
+    "group_passes": true,
+    "episodes": [
+      {
+        "episode": "test/chain/000-a1",
+        "pass": true,
+        "detail": "binned red cylinder, yellow cylinder"
+      },
+      {
+        "episode": "test/chain/000-a2",
+        "pass": true,
+        "detail": "binned blue cube, red cylinder, green cube, yellow cylinder"
+      },
+      {
+        "episode": "test/chain/000-b1",
+        "pass": true,
+        "detail": "binned blue cube, red cylinder, green cube, yellow cylinder"
+      },
+      {
+        "episode": "test/chain/000-b2",
+        "pass": true,
+        "detail": "binned blue cube, green cube"
+      }
+    ]
+  },
+  {
+    "case": "pass-pixels-order",
+    "policy": "pixel-reference",
+    "suite": "order",
+    "reads_simulator_state": false,
+    "expected_pass": true,
+    "group_passes": true,
+    "episodes": [
+      {
+        "episode": "test/order/000-a1",
+        "pass": true,
+        "detail": "binned green cube"
+      },
+      {
+        "episode": "test/order/000-a2",
+        "pass": true,
+        "detail": "binned green cube, blue cylinder, red cylinder"
+      },
+      {
+        "episode": "test/order/000-b1",
+        "pass": true,
+        "detail": "binned green cube, blue cylinder"
+      },
+      {
+        "episode": "test/order/000-b2",
+        "pass": true,
+        "detail": "binned blue cylinder, red cylinder"
+      }
+    ]
+  },
+  {
+    "case": "pass-memoryless-control",
+    "policy": "memoryless-guess",
+    "suite": "control",
+    "reads_simulator_state": true,
+    "expected_pass": true,
+    "group_passes": true,
+    "episodes": [
+      {
+        "episode": "test/control/000-a1",
+        "pass": true,
+        "detail": "binned blue cube"
+      },
+      {
+        "episode": "test/control/000-a2",
+        "pass": true,
+        "detail": "binned yellow cylinder"
+      },
+      {
+        "episode": "test/control/000-b1",
+        "pass": true,
+        "detail": "binned blue cube"
+      },
+      {
+        "episode": "test/control/000-b2",
+        "pass": true,
+        "detail": "binned yellow cylinder"
+      }
+    ]
+  },
+  {
+    "case": "fail-memoryless-direct",
+    "policy": "memoryless-guess",
+    "suite": "direct",
+    "reads_simulator_state": true,
+    "expected_pass": false,
+    "group_passes": false,
+    "episodes": [
+      {
+        "episode": "test/direct/000-a1",
+        "pass": false,
+        "detail": "wrongly binned blue cylinder"
+      },
+      {
+        "episode": "test/direct/000-a2",
+        "pass": false,
+        "detail": "missed green cube; wrongly binned blue cylinder, red cylinder"
+      },
+      {
+        "episode": "test/direct/000-b1",
+        "pass": false,
+        "detail": "missed green cube; wrongly binned red cylinder"
+      },
+      {
+        "episode": "test/direct/000-b2",
+        "pass": false,
+        "detail": "missed red cylinder"
+      }
+    ]
+  },
+  {
+    "case": "fail-instruction-blind-order",
+    "policy": "instruction-blind",
+    "suite": "order",
+    "reads_simulator_state": true,
+    "expected_pass": false,
+    "group_passes": false,
+    "episodes": [
+      {
+        "episode": "test/order/000-a1",
+        "pass": true,
+        "detail": "binned green cube"
+      },
+      {
+        "episode": "test/order/000-a2",
+        "pass": false,
+        "detail": "missed blue cylinder, red cylinder"
+      },
+      {
+        "episode": "test/order/000-b1",
+        "pass": true,
+        "detail": "binned green cube, blue cylinder"
+      },
+      {
+        "episode": "test/order/000-b2",
+        "pass": true,
+        "detail": "binned blue cylinder, red cylinder"
+      }
+    ]
+  },
+  {
+    "case": "fail-noop-restraint",
+    "policy": "noop",
+    "suite": "restraint",
+    "reads_simulator_state": false,
+    "expected_pass": false,
+    "group_passes": false,
+    "episodes": [
+      {
+        "episode": "test/restraint/000-a1",
+        "pass": true,
+        "detail": "binned nothing"
+      },
+      {
+        "episode": "test/restraint/000-a2",
+        "pass": false,
+        "detail": "missed blue cube"
+      },
+      {
+        "episode": "test/restraint/000-b1",
+        "pass": false,
+        "detail": "missed blue cube"
+      },
+      {
+        "episode": "test/restraint/000-b2",
+        "pass": true,
+        "detail": "binned nothing"
+      }
+    ]
+  },
+  {
+    "case": "fail-bin-everything",
+    "policy": "bin-everything",
+    "suite": "direct",
+    "reads_simulator_state": true,
+    "expected_pass": false,
+    "group_passes": false,
+    "episodes": [
+      {
+        "episode": "test/direct/000-a1",
+        "pass": false,
+        "detail": "wrongly binned green cube, blue cylinder, yellow cube"
+      },
+      {
+        "episode": "test/direct/000-a2",
+        "pass": false,
+        "detail": "wrongly binned blue cylinder, yellow cube, red cylinder"
+      },
+      {
+        "episode": "test/direct/000-b1",
+        "pass": false,
+        "detail": "wrongly binned blue cylinder, yellow cube, red cylinder"
+      },
+      {
+        "episode": "test/direct/000-b2",
+        "pass": false,
+        "detail": "wrongly binned green cube, blue cylinder, yellow cube"
+      }
+    ]
+  },
+  {
+    "case": "fail-direct-only-order",
+    "policy": "direct-contact-only",
+    "suite": "order",
+    "reads_simulator_state": true,
+    "expected_pass": false,
+    "group_passes": false,
+    "episodes": [
+      {
+        "episode": "test/order/000-a1",
+        "pass": true,
+        "detail": "binned green cube"
+      },
+      {
+        "episode": "test/order/000-a2",
+        "pass": false,
+        "detail": "missed green cube"
+      },
+      {
+        "episode": "test/order/000-b1",
+        "pass": false,
+        "detail": "missed blue cylinder"
+      },
+      {
+        "episode": "test/order/000-b2",
+        "pass": true,
+        "detail": "binned blue cylinder, red cylinder"
+      }
+    ]
+  },
+  {
+    "case": "fail-order-blind",
+    "policy": "order-blind",
+    "suite": "order",
+    "reads_simulator_state": true,
+    "expected_pass": false,
+    "group_passes": false,
+    "episodes": [
+      {
+        "episode": "test/order/000-a1",
+        "pass": false,
+        "detail": "wrongly binned blue cylinder, red cylinder"
+      },
+      {
+        "episode": "test/order/000-a2",
+        "pass": true,
+        "detail": "binned green cube, blue cylinder, red cylinder"
+      },
+      {
+        "episode": "test/order/000-b1",
+        "pass": false,
+        "detail": "wrongly binned red cylinder"
+      },
+      {
+        "episode": "test/order/000-b2",
+        "pass": false,
+        "detail": "wrongly binned green cube"
+      }
+    ]
+  },
+  {
+    "case": "fail-one-hop-chain",
+    "policy": "one-hop",
+    "suite": "chain",
+    "reads_simulator_state": true,
+    "expected_pass": false,
+    "group_passes": false,
+    "episodes": [
+      {
+        "episode": "test/chain/000-a1",
+        "pass": true,
+        "detail": "binned red cylinder, yellow cylinder"
+      },
+      {
+        "episode": "test/chain/000-a2",
+        "pass": false,
+        "detail": "missed red cylinder"
+      },
+      {
+        "episode": "test/chain/000-b1",
+        "pass": false,
+        "detail": "missed blue cube"
+      },
+      {
+        "episode": "test/chain/000-b2",
+        "pass": true,
+        "detail": "binned blue cube, green cube"
+      }
+    ]
+  },
+  {
+    "case": "fail-drops-short",
+    "policy": "drops-short",
+    "suite": "direct",
+    "reads_simulator_state": true,
+    "expected_pass": false,
+    "group_passes": false,
+    "episodes": [
+      {
+        "episode": "test/direct/000-a1",
+        "pass": false,
+        "detail": "missed red cylinder"
+      },
+      {
+        "episode": "test/direct/000-a2",
+        "pass": false,
+        "detail": "missed green cube"
+      },
+      {
+        "episode": "test/direct/000-b1",
+        "pass": false,
+        "detail": "missed green cube"
+      },
+      {
+        "episode": "test/direct/000-b2",
+        "pass": false,
+        "detail": "missed red cylinder"
+      }
+    ]
+  },
+  {
+    "case": "fail-knocks-neighbour",
+    "policy": "knocks-neighbour",
+    "suite": "direct",
+    "reads_simulator_state": true,
+    "expected_pass": false,
+    "group_passes": false,
+    "episodes": [
+      {
+        "episode": "test/direct/000-a1",
+        "pass": false,
+        "detail": "moved green cube"
+      },
+      {
+        "episode": "test/direct/000-a2",
+        "pass": false,
+        "detail": "moved blue cylinder"
+      },
+      {
+        "episode": "test/direct/000-b1",
+        "pass": false,
+        "detail": "moved blue cylinder"
+      },
+      {
+        "episode": "test/direct/000-b2",
+        "pass": false,
+        "detail": "moved green cube"
+      }
+    ]
+  }
+]
